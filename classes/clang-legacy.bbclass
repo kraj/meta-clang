@@ -1,3 +1,18 @@
+# Global configuration for meta-clang. layer.conf is now parsed in
+# isolation before the base configuration, so inline python is
+# expanded too early there, :append/:remove/override assignments
+# do not reach the global datastore and variables not listed in
+# LAYER_PASSTHROUGH_VARS_PREFIXES trigger a warning. This class is
+# inherited globally via the meta-clang/clang/legacy fragment, so set
+# them here instead.
+PREFERRED_PROVIDER_libunwind ?= "${@bb.utils.contains_any("TC_CXX_RUNTIME", "llvm android", "libcxx", "libunwind", d)}"
+
+# Do not include clang in SDK unless user wants to
+CLANGSDK ??= "0"
+
+require conf/nonclangable.conf
+require conf/nonscanable.conf
+
 # Add the necessary override
 LTO:toolchain-clang:class-target = "${@bb.utils.contains('DISTRO_FEATURES', 'thin-lto', '-flto=thin -ffat-lto-objects', '-flto -ffat-lto-objects -fuse-ld=lld', d)}"
 LTO:toolchain-clang:class-nativesdk = "${@bb.utils.contains('DISTRO_FEATURES', 'thin-lto', '-flto=thin -ffat-lto-objects', '-flto -ffat-lto-objects -fuse-ld=lld', d)}"
