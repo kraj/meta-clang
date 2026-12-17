@@ -39,6 +39,12 @@ bitbake-layers add-layer ../meta-clang
 
 Check `conf/bblayers.conf` to see that meta-clang is added to layer mix e.g.
 
+Enable the meta-clang global configuration fragment
+
+```shell
+bitbake-config-build enable-fragment meta-clang/clang/legacy
+```
+
 # Default Compiler
 
 Note that by default gcc will remain the system compiler, however if you wish
